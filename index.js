@@ -2,7 +2,7 @@ const http = require('http');
 const https = require('https');
 const url = require('url');
 
-const TARGET_DOMAIN = 'https://fi2.comnpmjs.com:443';
+const TARGET_DOMAIN = 'https://141.98.87.181:443';
 
 const STRIP_HEADERS = new Set([
   'host',
