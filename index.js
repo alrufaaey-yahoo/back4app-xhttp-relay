@@ -2,7 +2,7 @@ const http = require('http');
 const https = require('https');
 const url = require('url');
 
-const TARGET_DOMAIN = 'https://pps-surf.ppstech.site:443';
+const TARGET_DOMAIN = 'https://dev.sa9r.qzz.io:443';
 
 const STRIP_HEADERS = new Set([
   'host',
