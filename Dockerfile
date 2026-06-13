@@ -2,12 +2,12 @@ FROM node:18-slim
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json package-lock.json ./
 
 RUN npm install --production
 
 COPY . .
 
-EXPOSE 3000
+EXPOSE ${PORT:-3000}
 
 CMD ["npm", "start"]

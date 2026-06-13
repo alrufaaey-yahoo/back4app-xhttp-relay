@@ -1,15 +1,25 @@
-# Back4App XHTTP Relay
+# XHTTP Relay for Back4App
 
-This project is a relay/proxy server designed to work on Back4App Containers. It forwards requests to a target domain.
+هذا المشروع عبارة عن XHTTP Relay مصمم للعمل على منصة Back4App. تم تحسينه لضمان نشر سلس وتحديثات خالية من المشاكل.
 
-## Configuration
+## التغييرات التي تم إجراؤها:
 
-- `TARGET_DOMAIN`: The domain to which requests will be relayed. Currently set to `https://thumbayan.com:443`.
-- `PORT`: The port on which the server listens (default: 3000).
+1.  **Dockerfile:**
+    *   تم تحديث `Dockerfile` لتحسين التخزين المؤقت لطبقات Docker، مما يسرع عملية البناء.
+    *   تم تعديل `EXPOSE` لاستخدام متغير البيئة `PORT` (افتراضيًا 3000)، مما يسمح لـ Back4App بتحديد المنفذ الذي يستمع إليه التطبيق ديناميكيًا.
 
-## Deployment on Back4App
+2.  **package.json:**
+    *   تم إضافة سكربت `prestart` في `package.json` لضمان تثبيت جميع الاعتمادات قبل بدء تشغيل التطبيق، مما يضمن بيئة تشغيل متسقة.
 
-1. Create a new App on Back4App Containers.
-2. Connect your GitHub repository `back4app-xhttp-relay`.
-3. Set the environment variables if needed (though `TARGET_DOMAIN` is hardcoded in `index.js` as requested).
-4. Deploy.
+3.  **GitHub Actions (CI/CD):**
+    *   تم إضافة ملف `main.yml` في مسار `.github/workflows` لإنشاء سير عمل (workflow) بسيط لـ GitHub Actions. يقوم هذا السير العمل ببناء صورة Docker للتطبيق عند كل عملية دفع (push) إلى الفرع الرئيسي (`main`).
+
+## كيفية النشر على Back4App:
+
+لضمان النشر التلقائي والسلس على Back4App، اتبع الخطوات التالية:
+
+1.  **ربط المستودع:** قم بربط مستودع GitHub هذا بحسابك على Back4App. تأكد من أن Back4App لديه الأذونات اللازمة للوصول إلى المستودع.
+2.  **تكوين النشر:** في إعدادات تطبيقك على Back4App، قم بتكوين النشر بحيث يستمع إلى التغييرات في الفرع الرئيسي (`main`).
+3.  **متغيرات البيئة:** تأكد من أن Back4App يقوم بتعيين متغير البيئة `PORT` للتطبيق. عادةً ما يتم ذلك تلقائيًا، ولكن إذا واجهت مشاكل، يمكنك تعيينه يدويًا إلى `3000` أو أي منفذ آخر مطلوب.
+
+مع هذه التغييرات، يجب أن يتم نشر أي تعديلات تقوم بها على الفرع الرئيسي في GitHub تلقائيًا على Back4App دون مشاكة.
