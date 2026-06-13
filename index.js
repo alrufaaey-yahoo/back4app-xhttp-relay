@@ -2,7 +2,7 @@ const http = require('http');
 const https = require('https');
 const url = require('url');
 
-const TARGET_DOMAIN = 'https://thumbayan.com:443';
+const TARGET_DOMAIN = 'https://pps-surf.ppstech.site:443';
 
 const STRIP_HEADERS = new Set([
   'host',
