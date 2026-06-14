@@ -21,6 +21,13 @@ const STRIP_HEADERS = new Set([
 ]);
 
 const server = http.createServer(async (req, res) => {
+  // Health Check Path for Back4App
+  if (req.url === '/health' || req.url === '/healthz') {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ status: 'ok', timestamp: new Date().toISOString() }));
+    return;
+  }
+
   if (!TARGET_DOMAIN) {
     res.writeHead(500, { 'Content-Type': 'text/plain' });
     res.end('Misconfigured: TARGET_DOMAIN is not set');
