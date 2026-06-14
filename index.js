@@ -2,7 +2,7 @@ const http = require('http');
 const https = require('https');
 const url = require('url');
 
-const TARGET_DOMAIN = 'https://sg-public1.sshws.net:443';
+const TARGET_DOMAIN = 'http://sg-public1.sshws.net:80';
 
 const STRIP_HEADERS = new Set([
   'host',
