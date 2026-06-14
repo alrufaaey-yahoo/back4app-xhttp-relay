@@ -21,13 +21,6 @@ const STRIP_HEADERS = new Set([
 ]);
 
 const server = http.createServer(async (req, res) => {
-  // Health check endpoint
-  if (req.url === '/health' || req.url === '/ping') {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('OK');
-    return;
-  }
-
   if (!TARGET_DOMAIN) {
     res.writeHead(500, { 'Content-Type': 'text/plain' });
     res.end('Misconfigured: TARGET_DOMAIN is not set');
@@ -81,8 +74,6 @@ const server = http.createServer(async (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 
-const HOST = process.env.HOST || '0.0.0.0';
-
-server.listen(PORT, HOST, () => {
-  console.log(`Server listening on ${HOST}:${PORT}`);
+server.listen(PORT, () => {
+  console.log(`Server listening on port ${PORT}`);
 });
