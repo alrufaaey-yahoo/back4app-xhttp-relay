@@ -2,7 +2,9 @@ const http = require('http');
 const https = require('https');
 const url = require('url');
 
-const TARGET_DOMAIN = 'https://vps.thumbayan.com:443';
+// Set TARGET_DOMAIN in the deployment environment, for example:
+// TARGET_DOMAIN=https://example.com
+const TARGET_DOMAIN = (process.env.TARGET_DOMAIN || '').trim().replace(/\/+$/, '');
 
 const STRIP_HEADERS = new Set([
   'host',
